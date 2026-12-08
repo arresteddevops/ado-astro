@@ -30,7 +30,9 @@ by Blubrry stops costing us that bandwidth.
    feed, `301!` or `force = true`) because the Astro build writes a real file at that path,
    so an unforced rule loses to the file. Verify with `curl -sI` that it returns a 301.
    Then stop building the endpoint, or leave it building as a rollback until the exit
-   plan below is proven.
+   plan below is proven. Per Apple's feed-move guidance, the Publisher feed must carry
+   `itunes:new-feed-url` pointing at itself, and both it and our 301 stay in place for at
+   least four weeks. Apple's Connect "Mirror URL" is not the value to use.
 3. **The feed stops carrying `content:encoded`.** Blubrry does not use it going forward.
    The site keeps the full show notes on episode pages. Which feed field carries the
    episode body, and its length limit, is an open item.
@@ -99,12 +101,23 @@ items 1 to 4 are answered.
 6. **Back catalog.** Can an imported episode take video without a republish and a new
    GUID? _pending_.
 7. **Apple video delivery.** The HLS Video request went to Podcasts Connect on Nov 23,
-   2026. Review reportedly takes up to two weeks. Status: _pending_.
+   2026. Done: Podcasts Connect now shows "Video podcasts delivery enabled" (Dec 2026).
+   The remaining gate is the feed being in Publisher.
 8. **Go-live.** Retire ADR-0006's gate for the feed, or run both (site gate plus Blubrry
    schedule)? Decide after seeing how Publisher scheduling behaves on a test episode.
 9. **Netlify support ticket.** The plan and allowance mismatch (Starter Legacy, 1 TB shown,
    $55 October invoice) is separate from this decision, but its answer tells us how much
    the bandwidth side effect is worth. _pending_.
-10. **Dry run.** Publish one future episode end to end (audio, HLS, YouTube) before the
+10. **Import path.** The Blubrry dashboard has no self-serve feed import: "Move Media"
+    copies media files only and must not be run (our enclosures are already on Blubrry).
+    Switching Publishing Settings to Publisher is the likely trigger, but whether it
+    changes the feed URL stored on the show before our redirect is unknown. Asked Blubrry
+    by email (Dec 8): the import, and what the switch does. _pending_.
+11. **`itunes:new-feed-url`.** Does the Publisher feed include it, pointing at itself?
+    _pending_.
+12. **HLS across a feed move.** Apple's guidance does not mention video. Does "Video
+    podcasts delivery enabled" survive the 301? If Blubrry does not know, ask Apple via
+    Podcasts Connect. _pending_.
+13. **Dry run.** Publish one future episode end to end (audio, HLS, YouTube) before the
     redirect goes live, and confirm the audio enclosure and GUID of every existing
     episode still match.
