@@ -76,6 +76,14 @@ way:
   (summary, reaction line, footer). Change the opening move, the length, and
   where the link sits from wave to wave, and keep Twitter and Bluesky from
   mirroring each other.
+- **Vary the wording across episodes too.** Drafts for different episodes
+  drift into the same stock phrases ("her take is", "I said ... to <guest>",
+  "told me on Arrested DevOps", "I wondered if", "got into"), and Matty
+  spotted the pattern after episodes 217 and 218. Before presenting, list the
+  attribution and reaction phrases you used and rewrite any that recur within
+  an episode or repeat the previous episode's. Open posts differently (a
+  quote, a scene, a number, a question Matty actually asked) and move the show
+  name around.
 - Profanity only when it's inside a verbatim quote, and flag that post so Matty
   can decide.
 - Guest pronouns come from their yaml; if absent, they/them.
