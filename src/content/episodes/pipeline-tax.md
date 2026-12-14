@@ -24,21 +24,21 @@ explicit: "no"
 ---
 ## From Thoughtworks to Braintree to Root
 
-Dan's career has been a long run of developer tools and engineering productivity. Dan started as a consultant at Thoughtworks, "the company that wrote the book on continuous integration," which even had its own CI platform for a while. Matty used it. From there Dan spent a bit over a decade as CTO of two fast-growing startups: Braintree, which acquired Venmo and was then acquired by PayPal, and Root, the car insurance company that launched in 2016 and went public in 2020.
+Dan's career has been a long run of developer tools and engineering productivity. Dan started as a consultant at [Thoughtworks](https://www.thoughtworks.com/), "the company that wrote the book on continuous integration," which even had its own CI platform for a while, [CruiseControl](https://cruisecontrol.sourceforge.net/). Matty used it. From there Dan spent a bit over a decade as CTO of two fast-growing startups: [Braintree](https://www.braintreepayments.com/), which acquired Venmo and was then acquired by PayPal, and [Root](https://www.joinroot.com/), the car insurance company that launched in 2016 and went public in 2020.
 
-Keeping velocity high while the teams scaled was the constant, and it didn't always scale as well as Dan hoped. Google had Blaze, which inspired Bazel, and there were plenty of other good ideas around, but nothing packaged as a platform an ordinary engineering organization could adopt. That gap is RWX, which Dan describes as a CI/CD platform taking a more agent-native approach to continuous integration. Matty takes a detour to credit Chris Reid as the uncredited third author of the original continuous delivery paper, and to note that Chris is the kind of person who drops that fact as a buried lead.
+Keeping velocity high while the teams scaled was the constant, and it didn't always scale as well as Dan hoped. Google had Blaze, which inspired [Bazel](https://bazel.build/), and there were plenty of other good ideas around, but nothing packaged as a platform an ordinary engineering organization could adopt. That gap is [RWX](https://www.rwx.com/), which Dan describes as a CI/CD platform taking a more agent-native approach to continuous integration. Matty takes a detour to credit Chris Reid as the uncredited third author of the original continuous delivery paper, and to note that Chris is the kind of person who drops that fact as a buried lead.
 
 ## Scared to Release, Confident to Ship
 
 The best engineering organizations, Dan says, have adopted continuous delivery, and part of what that does is force a test suite good enough that a green build means you can ship. Feature flags, gradual rollouts and canaries all help manage risk, but regression testing is the primary mechanism. Dan has watched teams go from being scared to release to being confident, and calls that the main thing a healthy CI pipeline provides.
 
-ClickFunnels was one of RWX's earliest customers. New engineering leadership took over a multi-day manual release process, with manual QA, gates and promotion between environments, and worked it down to shipping several times a day.
+[ClickFunnels](https://www.clickfunnels.com/) was one of RWX's earliest customers. New engineering leadership took over a multi-day manual release process, with manual QA, gates and promotion between environments, and worked it down to shipping several times a day.
 
 ## Quarantine Is Not the Same as Skip
 
 Matty brings the cynic's question: normalization of deviance. The tests are flaky, so it's sometimes red, and the team moves on. Dan says RWX focused on this early, with flaky test detection, parallelization of test suites and analytics on which tests flake most often. The feature Matty keeps coming back to is quarantine. A quarantined test still runs and is allowed to fail, and if only a quarantined test fails, the build still goes green. That beats marking a test pending, opening a PR, and having everyone rebase on top of it.
 
-Matty worries it becomes one more thing everyone skipped. Dan agrees it's a tool that takes good judgment. RWX doesn't time-box quarantines today, but a team could, and because the test keeps running you can notice when it goes from flaky to failing. The same instinct drives retrying only the failed tests. Matty has lived the alternative: a job with a thousand tests, one fails, you click retry failed job on GitHub Actions and "I'll be back in half an hour." Then a different test flakes on the second run, because everything that passed the first time got retried too.
+Matty worries it becomes one more thing everyone skipped. Dan agrees it's a tool that takes good judgment. RWX doesn't time-box quarantines today, but a team could, and because the test keeps running you can notice when it goes from flaky to failing. The same instinct drives retrying only the failed tests. Matty has lived the alternative: a job with a thousand tests, one fails, you click retry failed job on [GitHub Actions](https://github.com/features/actions) and "I'll be back in half an hour." Then a different test flakes on the second run, because everything that passed the first time got retried too.
 
 Matty also notes, with some amusement, that the coding agent Matty uses comes up with all the same excuses human developers do. The test failed, but it didn't touch that stuff. "Everything ran fine this morning."
 
@@ -76,4 +76,7 @@ For listeners, Dan offers an email address, dan@rwx.com, and extra free credits 
 
 ## Links to Resources Mentioned
 
-- [RWX](https://www.rwx.com)
+- [RWX](https://www.rwx.com/)
+- [Bazel](https://bazel.build/)
+- [CruiseControl](https://cruisecontrol.sourceforge.net/)
+- [Thoughtworks](https://www.thoughtworks.com/)
