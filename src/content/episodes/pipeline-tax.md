@@ -26,7 +26,7 @@ explicit: "no"
 
 Dan's career has been a long run of developer tools and engineering productivity. Dan started as a consultant at [Thoughtworks](https://www.thoughtworks.com/), "the company that wrote the book on continuous integration," which even had its own CI platform for a while, [CruiseControl](https://cruisecontrol.sourceforge.net/). Matty used it. From there Dan spent a bit over a decade as CTO of two fast-growing startups: [Braintree](https://www.braintreepayments.com/), which acquired Venmo and was then acquired by PayPal, and [Root](https://www.joinroot.com/), the car insurance company that launched in 2016 and went public in 2020.
 
-Keeping velocity high while the teams scaled was the constant, and it didn't always scale as well as Dan hoped. Google had Blaze, which inspired [Bazel](https://bazel.build/), and there were plenty of other good ideas around, but nothing packaged as a platform an ordinary engineering organization could adopt. That gap is [RWX](https://www.rwx.com/), which Dan describes as a CI/CD platform taking a more agent-native approach to continuous integration. Matty takes a detour to credit Chris Reid as the uncredited third author of the original continuous delivery paper, and to note that Chris is the kind of person who drops that fact as a buried lead.
+Keeping velocity high while the teams scaled was the constant, and it didn't always scale as well as Dan hoped. Google had Blaze, which inspired [Bazel](https://bazel.build/), and there were plenty of other good ideas around, but nothing packaged as a platform an ordinary engineering organization could adopt. That gap is [RWX](https://www.rwx.com/), which Dan describes as a CI/CD platform taking a more agent-native approach to continuous integration. Matty takes a detour to credit Chris Read, who co-wrote the original paper, ["The Deployment Production Line"](https://dannorth.net/docs/deployment-production-line.pdf), behind the continuous delivery book but didn't write the book, and to note that Chris is the kind of person who drops that fact as a buried lead.
 
 ## Scared to Release, Confident to Ship
 
@@ -80,3 +80,4 @@ For listeners, Dan offers an email address, dan@rwx.com, and extra free credits 
 - [Bazel](https://bazel.build/)
 - [CruiseControl](https://cruisecontrol.sourceforge.net/)
 - [Thoughtworks](https://www.thoughtworks.com/)
+- ["The Deployment Production Line"](https://dannorth.net/docs/deployment-production-line.pdf), by Jez Humble, Chris Read, and Dan North
