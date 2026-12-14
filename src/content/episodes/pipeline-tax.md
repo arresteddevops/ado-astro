@@ -5,8 +5,8 @@ date: 2027-02-17T06:00:00.000Z
 publishDate: 2027-02-17T06:00:00.000Z
 episodeNumber: "219"
 podcastFile: arrested-devops-podcast-episode219.mp3
-podcastDuration: "TODO"
-podcastBytes: 0
+podcastDuration: "00:30:14"
+podcastBytes: 14522197
 episodeImage: episode-img/pipeline-tax.jpg
 episodeBanner: episode-img/pipeline-tax-banner.jpg
 images: []
