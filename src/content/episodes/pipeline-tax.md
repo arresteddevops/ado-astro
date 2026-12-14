@@ -1,5 +1,5 @@
 ---
-title: Pipeline Tax with Dan Manges
+title: The Pipeline Tax with Dan Manges
 description: "Dan Manges, co-founder and CEO of RWX, joins Matty to look at CI pipelines with a critical eye. They get into quarantining flaky tests and graph-based execution with content-based caching, and what a slow pipeline does to the habits of the people waiting on it."
 date: 2027-02-17T06:00:00.000Z
 publishDate: 2027-02-17T06:00:00.000Z
