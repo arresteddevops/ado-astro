@@ -19,6 +19,7 @@ sponsors: []
 aliases:
   - /219
   - /pipelinetax
+youtube: _UQoVkTmYBo
 transcript: pipeline-tax
 explicit: "no"
 ---
