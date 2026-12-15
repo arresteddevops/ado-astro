@@ -32,6 +32,12 @@ function cdata(value: string): string {
   return `<![CDATA[${value.replace(/]]>/g, "]]]]><![CDATA[>")}]]>`;
 }
 
+// Only the newest episodes carry the full body in <content:encoded>. Embedding
+// every body made the feed ~2 MB (~620 KB gzipped) and it is re-fetched by every
+// subscriber, which drove Netlify bandwidth (#167). Older items keep title,
+// description, enclosure and GUID, so nothing apps key on changes.
+const FULL_BODY_ITEMS = 25;
+
 export async function GET(context: APIContext) {
   const site = context.site ?? new URL("https://www.arresteddevops.com/");
   const feedUrl = new URL("episode/index.xml", site).toString();
@@ -46,7 +52,7 @@ export async function GET(context: APIContext) {
   const lastBuildDate = (newest ? (newest.publishDate ?? newest.date) : new Date(0)).toUTCString();
 
   const items = await Promise.all(
-    episodes.map(async (episode) => {
+    episodes.map(async (episode, index) => {
       const {
         title,
         description,
@@ -65,7 +71,10 @@ export async function GET(context: APIContext) {
       // GUID is deterministic and must never change once published — see ADR-0001.
       const enclosureUrl = `${MEDIA_PREFIX}${podcastFile}`;
       const link = new URL(`${episode.id}/`, site).toString();
-      const contentHtml = renderMarkdown(episode.body ?? "");
+      const contentXml =
+        index < FULL_BODY_ITEMS
+          ? `<content:encoded>${cdata(renderMarkdown(episode.body ?? ""))}</content:encoded>`
+          : "";
 
       return `
     <item>
@@ -79,7 +88,7 @@ export async function GET(context: APIContext) {
       <itunes:subtitle>${cdata(description)}</itunes:subtitle>
       <itunes:summary>${escapeXml(description)}</itunes:summary>
       <description>${escapeXml(description)}</description>
-      <content:encoded>${cdata(contentHtml)}</content:encoded>
+      ${contentXml}
       <enclosure url="${enclosureUrl}" length="${podcastBytes ?? 0}" type="audio/mpeg" />
       ${podcastDuration ? `<itunes:duration>${podcastDuration}</itunes:duration>` : ""}
       <itunes:explicit>${explicit === "yes" ? "true" : "false"}</itunes:explicit>

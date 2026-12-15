@@ -11,7 +11,9 @@ works through Publisher and is not compatible with an externally generated feed 
 
 A second effect, not the reason: the feed is 1.96 MB raw and about 622 KB gzipped because
 it embeds every episode body in `<content:encoded>`, and it is the leading suspect for the
-Netlify bandwidth step-up since late September (unproven, no per-path data). A feed served
+Netlify bandwidth step-up since late September (unproven, no per-path data). The likely
+mechanism: the show notes enhancement (#84) rewrote 200+ thin note bodies into long
+blog-style ones, which grew the feed. Check Netlify daily bandwidth after the trim ships. A feed served
 by Blubrry stops costing us that bandwidth.
 
 ## Hard constraints (unchanged from CLAUDE.md)
@@ -57,10 +59,13 @@ by Blubrry stops costing us that bandwidth.
 - **Keep our feed, add video elsewhere.** Apple's video delivery needs the HLS workflow,
   which Blubrry limits to Publisher. Adding video to our own feed by hand is a larger
   build with no hosting help.
-- **Trim `content:encoded` to the newest 20 to 25 episodes and stay put.** Fixes the
+- **Trim `content:encoded` to the newest 25 episodes and stay put.** Fixes the
   bandwidth if the feed is the cause, and keeps ADR-0001 intact. It does nothing for video.
-  This is the fallback if the migration stalls or the Netlify plan question resolves in our
-  favour.
+  **Shipped separately (Dec 2026, `FULL_BODY_ITEMS` in `src/pages/episode/index.xml.ts`)**:
+  the feed went from 1.98 MB to 519 KB raw (629 KB to 106 KB gzipped), with every GUID,
+  enclosure, title and date unchanged. Older episodes show only their short description in
+  podcast apps; the full notes stay on the site. It stands on its own whether or not the
+  Blubrry move happens, and it is the fallback if the migration stalls.
 - **Move to a different host.** Matty has been on Blubrry for over 10 years, the media
   files and GUIDs already live there, and the HLS offer is Blubrry's.
 
