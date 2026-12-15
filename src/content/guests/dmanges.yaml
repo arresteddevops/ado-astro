@@ -1,0 +1,13 @@
+name: "Dan Manges"
+snapshots:
+  - key: dmanges
+    bio: |-
+      Dan Manges is the cofounder and CEO of [RWX](https://www.rwx.com/), the cloud platform that engineering teams and AI agents use to build, test, and ship software. He cofounded [Root](https://www.joinroot.com/), serving as CTO from inception through its 2020 IPO. Before that, he was CTO of [Braintree](https://www.braintreepayments.com/) through its $800M acquisition by PayPal.
+    thumbnail: img/guests/dmanges.jpg
+    website: "https://www.dan-manges.com"
+    twitter: dan_manges
+    github: dan-manges
+    linkedin: dmanges
+    bluesky: dan-manges.bsky.social
+    pronouns: "he/him"
+placeholder: false
