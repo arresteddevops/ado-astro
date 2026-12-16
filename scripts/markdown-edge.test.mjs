@@ -4,7 +4,9 @@ import handler, { toMarkdown, config } from "../netlify/edge-functions/markdown.
 
 const page = `<html><head><title>t</title></head><body><nav>menu</nav>
 <main><h1>Episode</h1><p>Hello <a href="/x/">there</a></p><script>bad()</script><button>Play</button></main></body></html>`;
-const ctx = (body, type) => ({ next: async () => new Response(body, { headers: { "content-type": type } }) });
+const ctx = (body, type, extra = {}) => ({
+  next: async () => new Response(body, { headers: { "content-type": type, ...extra } }),
+});
 const req = (method = "GET") => new Request("https://example.com/ep/", { method, headers: { accept: "text/markdown" } });
 
 test("toMarkdown keeps <main> and drops scripts, buttons and nav", () => {
@@ -19,8 +21,9 @@ test("transcript moves below the show notes; hidden bits are dropped", () => {
 });
 
 test("HTML page comes back as markdown", async () => {
-  const res = await handler(req(), ctx(page, "text/html; charset=utf-8"));
+  const res = await handler(req(), ctx(page, "text/html; charset=utf-8", { link: '</llms.txt>; rel="describedby"' }));
   assert.match(res.headers.get("content-type"), /^text\/markdown/);
+  assert.equal(res.headers.get("link"), '</llms.txt>; rel="describedby"');
   assert.equal(await res.text(), "# Episode\n\nHello [there](/x/)\n");
 });
 

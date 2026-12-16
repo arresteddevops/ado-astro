@@ -34,14 +34,15 @@ export default async (request: Request, context: Context) => {
   // ponytail: the HTML variant carries no Vary: Accept (the function never sees
   // those requests), so a shared cache could hand an agent HTML. It still works;
   // add Vary site-wide in _headers if that ever matters.
-  return new Response(toMarkdown(await res.text()), {
-    status: res.status,
-    headers: {
-      "content-type": "text/markdown; charset=utf-8",
-      vary: "Accept",
-      "cache-control": "public, max-age=0, must-revalidate",
-    },
-  });
+  const headers: Record<string, string> = {
+    "content-type": "text/markdown; charset=utf-8",
+    vary: "Accept",
+    "cache-control": "public, max-age=0, must-revalidate",
+  };
+  // Keep the homepage's agent-discovery Link header (public/_headers, #174).
+  const link = res.headers.get("link");
+  if (link) headers.link = link;
+  return new Response(toMarkdown(await res.text()), { status: res.status, headers });
 };
 
 export const config: Config = {
