@@ -22,6 +22,7 @@
     "@plausible-analytics/tracker": "^0.4.6",
     "astro": "^7.4.4",
     "marked": "^18.1.2",
+    "turndown": "^7.2.5",
     "zod": "^4.6.7"
   },
   "allowScripts": {
