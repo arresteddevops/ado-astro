@@ -7,11 +7,15 @@ description: frequently asked questions
 
 *How can I be a guest on the show?*<br />
 
-Please just send us an email to shows [at] arresteddevops [dot] com or fill out the [contact form](/) with your name and the topic you would like to talk about on the show! The more details you have about your idea, the better!
+Email shows [at] arresteddevops [dot] com or use the [contact form](/contact/) with your name and what you'd like to talk about. The more detail, the better.
+
+A heads-up on who we're looking for: ADO is a show for practitioners. The best episodes come from people who've been on call, run the migration, or written the postmortem, and can tell us what actually happened. Senior titles are welcome. We just care that you've done the work and can talk about it openly.
+
+We work directly with guests: you book your own recording time and fill out the guest form yourself. If a PR team or booking agency is setting up your interviews, or there's a list of topics you can't get into, we're probably not the right show for you, and that's okay.
 
 *How can I suggest a topic for the show?*<br />
 
-Again, email or the [contact form](/) work great. You can also suggest them to us via [twitter](http://twitter.com/arresteddevops)
+Again, email or the [contact form](/contact/) work great. You can also suggest them to us via [twitter](http://twitter.com/arresteddevops)
 
 ## Event Media Sponsorship
 
