@@ -2,7 +2,7 @@
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
-import { DEFAULT_OG_IMAGE } from "../consts";
+import { DEFAULT_OG_IMAGE, FEED_PATH } from "../consts";
 import { getPublicImageDimensions } from "../lib/images";
 import { plainTextSnippet } from "../lib/markdown";
 
@@ -80,6 +80,7 @@ const jsonLd = structuredData ?? {
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href={pageUrl} />
+    <link rel="alternate" type="application/rss+xml" title="Arrested DevOps" href={FEED_PATH} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     {/* Non-render-blocking: load the stylesheet without blocking first
